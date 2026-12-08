@@ -18,11 +18,31 @@ namespace ElDespacho
 
         static readonly Dictionary<string, Sprite> cache = new Dictionary<string, Sprite>();
 
-        /// <summary>Retratos por país (id del país → archivo en Art/Retratos). Añadir aquí los nuevos.</summary>
+        /// <summary>
+        /// Retratos por país (id del país → archivo en Art/Retratos). Añadir aquí los nuevos.
+        /// Los 15 líderes salen de los .aseprite de PixelArt (256x320); el archivo de origen va en el comentario.
+        /// </summary>
         static readonly Dictionary<string, string> portraits = new Dictionary<string, string>
         {
-            { "korovia", "Retrato_Korovia" },
-            { "selvana", "Retrato_Valdoria" }, // provisional: el pack lo llama «Valdoria», país que no existe en el juego
+            // Año 1
+            { "lindmark",  "Retrato_Lindmark" },  // presidente10   · Primera Ministra Ingrid Halvorsen
+            { "pavonia",   "Retrato_Pavonia" },   // Chico4         · Rey Aldric III
+            { "tarvessa",  "Retrato_Tarvessa" },  // Chico 6        · General Osmar Kell
+            // Año 2
+            { "korovia",   "Retrato_Korovia" },   // Chico9         · Presidente Dragan Volkov
+            { "selvana",   "Retrato_Selvana" },   // presidente13   · Presidenta Lucía Ferro
+            { "mirvald",   "Retrato_Mirvald" },   // presidente9_v2 · Canciller Otto Brask
+            { "quessa",    "Retrato_Quessa" },    // presidente15   · Gran Duquesa Amira Solé
+            // Año 3
+            { "brennholt", "Retrato_Brennholt" }, // presidente17   · Mariscal retirada Hedda Brenn
+            { "zafira",    "Retrato_Zafira" },    // chico7         · Emir Kalil al-Rashan
+            { "draskovar", "Retrato_Draskovar" }, // presidente7    · Presidente vitalicio Radu Draskov
+            { "ilvea",     "Retrato_Ilvea" },     // Chico5         · Primer Ministro Tomas Arenz
+            // Año 4
+            { "calidor",   "Retrato_Calidor" },   // presidente8    · Presidente Iván Mestre
+            { "nordhavn",  "Retrato_Nordhavn" },  // presidente16   · Presidenta Sigrid Aal
+            { "vaskarr",   "Retrato_Vaskarr" },   // chico8         · Gobernador Elias Varn
+            { "sarvia",    "Retrato_Sarvia" },    // presidente14   · Coronel Mara Veyl
         };
 
         /// <summary>Carga un sprite de Resources/Art/ (por ejemplo "UI/UI_Dossier"). Null si no existe.</summary>

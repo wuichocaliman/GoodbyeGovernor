@@ -10,8 +10,8 @@ Aquí solo van los sprites a tamaño real que usa el juego. Se cargan por códig
 | `Iconos/Icono_SinVisitar` | Mapa: sin visitar (antes «?») | Círculo con letra |
 | `Iconos/Icono_Amenaza` | Mapa: posible amenaza (antes «!») | Círculo con letra |
 | `Iconos/Icono_Aliado` | Mapa: posible aliado (antes «+») | Círculo con letra |
-| `Retratos/Retrato_Korovia` | Visita a Korovia | Retrato generado por código |
-| `Retratos/Retrato_Valdoria` | Visita a Selvana (PROVISIONAL: «Valdoria» no existe en el juego) | Retrato generado por código |
+| `Retratos/Retrato_<País>` | Visita a cada uno de los 15 países (Lindmark, Pavonia, Tarvessa, Korovia, Selvana, Mirvald, Quessa, Brennholt, Zafira, Draskovar, Ilvea, Calidor, Nordhavn, Vaskarr, Sarvia). 256x320, exportados de los .aseprite de PixelArt; el origen de cada uno está anotado en `Art.cs` | Retrato generado por código |
+| `Retratos/Retrato_Valdoria` | Ya no se usa (era el provisional de Selvana); el original sigue en el pack | — |
 | `UI/UI_CajaDialogo` | Conversación en las visitas; el nombre del líder va en la pestaña | Panel de papel |
 | `UI/UI_BotonOpcion_Normal` / `_Seleccionado` | Preguntas de las visitas (seleccionado = ratón encima) | Botón de madera |
 | `UI/UI_FlechaOpcion` | Flecha del botón de opción con el ratón encima (6x10, con sombra); va aparte para que el 9-slice no la estire | Sin flecha |
@@ -55,7 +55,8 @@ Ventana x15-59 y15-57 (alféizar y58-68) · corcho x73-247 y6-66 · pared derech
 vade x72-249 y80-171 · mesa izquierda x0-72 · mesa derecha x249-320. Si el fondo cambia, hay que revisar estas cifras.
 
 ## Añadir un retrato
-1. Copiar el PNG (64x64) a `Retratos/`.
+1. Copiar el PNG a `Retratos/` (los actuales miden 256x320; el hueco de la visita es casi 4:5 y la imagen conserva su proporción).
+   Desde Aseprite: `Aseprite.exe -b archivo.aseprite --save-as Retrato_<País>.png` exporta las capas visibles.
 2. Añadir la línea `{ "id_del_pais", "Nombre_Archivo" }` en el diccionario `portraits` de `Assets/Scripts/ElDespacho/Art.cs`.
 Los ids de país están en `CountryDatabase.cs` (korovia, selvana, lindmark...).
 
